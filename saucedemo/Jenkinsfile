@@ -24,6 +24,7 @@ pipeline {
 
         stage('Execute Smoke Tests') {
             steps {
+            dir('saucedemo')
                 echo 'Executing Selenium Smoke Tests'
                 bat 'mvn test -DsuiteXmlFile=testng.xml -Dbrowser=chrome'
             }
