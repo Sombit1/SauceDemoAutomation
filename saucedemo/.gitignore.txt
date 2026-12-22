@@ -1,0 +1,9 @@
+target/
+reports/
+screenshots/
+.classpath
+.project
+.settings/
+*.log
+.DS_Store
+Thumbs.db
