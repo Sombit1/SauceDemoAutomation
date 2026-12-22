@@ -5,14 +5,16 @@ import java.util.Properties;
 
 public final class ConfigReader {
 	
-	public static Properties prop=new Properties();
+	public static Properties properties;
 	
 	static {
 		
 		try {
+			properties = new Properties();
+			String filePath=System.getProperty("user.dir") +"/src/test/resources/config.properties";
 			
-			FileInputStream file= new FileInputStream("I:\\Automation\\saucedemo\\src\\test\\resources\\config.properties");
-			prop.load(file);
+			FileInputStream file= new FileInputStream(filePath);
+			properties.load(file);
 			file.close();
 			
 		}catch(Exception e){
@@ -26,7 +28,7 @@ public final class ConfigReader {
 	
         public static String getProperty(String key) {
 		
-		return prop.getProperty(key);
+		return properties.getProperty(key);
 	}
 	
 	
