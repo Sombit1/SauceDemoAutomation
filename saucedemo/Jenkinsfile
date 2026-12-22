@@ -1,0 +1,32 @@
+pipeline {
+    agent any
+
+    tools {
+        jdk 'JDK17'
+        maven 'Maven3.9.10'
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                echo 'Checking out SauceDemo project'
+                checkout scm
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Building the project'
+                bat 'mvn clean compile test-compile'
+            }
+        }
+
+        stage('Execute Smoke Tests') {
+            steps {
+                echo 'Executing Selenium Smoke Tests'
+                bat 'mvn test -DsuiteXmlFile=testng.xml -Dbrowser=chrome'
+            }
+        }
+    }
+}
