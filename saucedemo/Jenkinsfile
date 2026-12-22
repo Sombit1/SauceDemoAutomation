@@ -17,16 +17,19 @@ pipeline {
 
         stage('Build') {
             steps {
+            dir('saucedemo'){
                 echo 'Building the project'
                 bat 'mvn clean compile test-compile'
             }
+          }
         }
 
         stage('Execute Smoke Tests') {
             steps {
-            dir('saucedemo')
+            dir('saucedemo'){
                 echo 'Executing Selenium Smoke Tests'
                 bat 'mvn test -DsuiteXmlFile=testng.xml -Dbrowser=chrome'
+                }
             }
         }
     }
